@@ -1,0 +1,17 @@
+.git
+.github
+.devcontainer
+.vscode
+.cursor
+.claude
+node_modules
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.coverage
+htmlcov
+.cache
+superset-frontend/node_modules
+docs

@@ -1,3 +1,12 @@
+---
+title: Powerbi
+emoji: 🌍
+colorFrom: pink
+colorTo: yellow
+sdk: docker
+app_port: 7860
+---
+
 <!--
 Licensed to the Apache Software Foundation (ASF) under one
 or more contributor license agreements.  See the NOTICE file
