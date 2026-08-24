@@ -35,7 +35,7 @@ ENV BUILD_TRANSLATIONS=${BUILD_TRANSLATIONS}
 ARG DEV_MODE="false"           # Skip frontend build in dev mode
 ENV DEV_MODE=${DEV_MODE}
 
-COPY docker/ /app/docker/
+COPY --chmod=755 docker/ /app/docker/
 # Arguments for build configuration
 ARG NPM_BUILD_CMD="build"
 
@@ -155,7 +155,10 @@ ENV SUPERSET_HOME="/app/superset_home" \
     SUPERSET_ENV="production" \
     FLASK_APP="superset.app:create_app()" \
     PYTHONPATH="/app/pythonpath" \
-    SUPERSET_PORT="8088"
+    SUPERSET_PORT="7860" \
+    SECRET_KEY="YOUR_OWN_RANDOM_SECRET_KEY_FOR_HF_SPACE_DEPLOYMENT_1234567890" \
+    SUPERSET_SECRET_KEY="YOUR_OWN_RANDOM_SECRET_KEY_FOR_HF_SPACE_DEPLOYMENT_1234567890" \
+    SUPERSET_ENABLE_SWAGGER_UI="true"
 
 # Copy the entrypoints, make them executable in userspace
 COPY --chmod=755 docker/entrypoints /app/docker/entrypoints

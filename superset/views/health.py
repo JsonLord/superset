@@ -33,6 +33,13 @@ def health() -> FlaskResponse:
     return "OK"
 
 
+@health_blueprint.route("/api-docs")
+@talisman(force_https=False)
+def api_docs() -> FlaskResponse:
+    from flask import redirect
+    return redirect("/swagger/v1")
+
+
 @health_blueprint.route("/version")
 @talisman(force_https=False)
 def version() -> FlaskResponse:

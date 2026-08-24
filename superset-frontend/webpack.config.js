@@ -339,23 +339,22 @@ const config = {
     embedded: addPreamble('src/embedded/index.tsx'),
     'service-worker': path.join(APP_DIR, 'src/service-worker.ts'),
   },
-  cache: {
-    type: 'filesystem',
-    cacheDirectory: path.resolve(__dirname, '.temp_cache'),
-    // Separate cache for dev vs prod builds
-    name: `${isDevMode ? 'development' : 'production'}-cache`,
-    // Invalidate cache when these files change
-    buildDependencies: {
-      config: [
-        __filename,
-        path.resolve(__dirname, 'package-lock.json'),
-        path.resolve(__dirname, 'babel.config.js'),
-        path.resolve(__dirname, 'tsconfig.json'),
-      ],
-    },
-    // Compress cache for smaller disk usage (slight CPU tradeoff)
-    compression: isDevMode ? false : 'gzip',
-  },
+  cache: isDevMode
+    ? {
+        type: 'filesystem',
+        cacheDirectory: path.resolve(__dirname, '.temp_cache'),
+        name: 'development-cache',
+        buildDependencies: {
+          config: [
+            __filename,
+            path.resolve(__dirname, 'package-lock.json'),
+            path.resolve(__dirname, 'babel.config.js'),
+            path.resolve(__dirname, 'tsconfig.json'),
+          ],
+        },
+        compression: false,
+      }
+    : false,
   output,
   stats: 'minimal',
   /*
@@ -381,6 +380,7 @@ const config = {
     },
   },
   optimization: {
+    minimize: false,
     sideEffects: true,
     splitChunks: {
       chunks: 'all',
@@ -441,10 +441,8 @@ const config = {
       new MinimizerPlugin({
         minify: MinimizerPlugin.swcMinify,
         minimizerOptions: {
-          compress: {
-            drop_console: false,
-          },
-          mangle: true,
+          compress: false,
+          mangle: false,
           format: {
             comments: false,
           },
